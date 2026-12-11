@@ -1,0 +1,28 @@
+[project]
+name = "local-genai-agentic-swarm"
+version = "0.1.0"
+description = "A swarm of local Ollama models that talk, and build files together in a sandboxed workspace."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+# Runtime: the Python standard library only.
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["ollama_dialogue", "tests"]
